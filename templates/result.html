@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hasil Deteksi - TomatoAI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">🍅</div>
+            <h1>HASIL DETEKSI AI</h1>
+        </header>
+
+        <hr class="divider">
+
+        <main class="app-main">
+            <section class="preview-section">
+                <h3>Gambar Daun Tomat</h3>
+                <div class="preview-box">
+                    <img id="image-preview" src="{{ url_for('static', filename='uploads/' + gambar) }}" alt="Daun Terdeteksi" style="display: block;">
+                </div>
+            </section>
+
+            <hr class="divider">
+
+            <section class="result-section">
+                <div class="result-card">
+                    <div class="result-item">
+                        <label>🦠 Nama Penyakit</label>
+                        <div class="res-value disease-name">{{ penyakit }}</div>
+                    </div>
+
+                    <div class="result-item">
+                        <label>📊 Akurasi AI (Confidence)</label>
+                        <div class="res-value highlight">{{ confidence }}%</div>
+                    </div>
+
+                    <div class="result-item">
+                        <label>💊 Obat / Penanganan</label>
+                        <div class="text-box">{{ obat }}</div>
+                    </div>
+
+                    <div class="result-item">
+                        <label>📋 Cara Penanganan</label>
+                        <div class="text-box">{{ cara }}</div>
+                    </div>
+                </div>
+
+                <hr class="divider">
+
+                <div class="reset-action">
+                    <a href="/" class="btn btn-reset" style="text-decoration: none;">
+                        🔄 Deteksi Lagi
+                    </a>
+                </div>
+            </section>
+        </main>
+    </div>
+
+</body>
+</html>

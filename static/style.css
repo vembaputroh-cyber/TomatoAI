@@ -1,0 +1,146 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#eef6ef;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.app-container{
+    width:700px;
+    background:#fff;
+    border-radius:20px;
+    padding:35px;
+    box-shadow:0 10px 30px rgba(0,0,0,.15);
+}
+
+.app-header{
+    text-align:center;
+}
+
+.logo{
+    font-size:70px;
+}
+
+.app-header h1{
+    color:#0b8a18;
+    font-size:48px;
+}
+
+.app-header p{
+    color:#555;
+    margin-top:10px;
+    font-size:20px;
+}
+
+.divider{
+    margin:25px 0;
+    border:none;
+    border-top:1px solid #ddd;
+}
+
+.action-buttons{
+    text-align:center;
+}
+
+.btn{
+    display:inline-block;
+    padding:15px 25px;
+    border-radius:10px;
+    cursor:pointer;
+    color:white;
+    font-size:18px;
+    text-decoration:none;
+    transition:.3s;
+}
+
+.btn-camera{
+    background:#2196F3;
+}
+
+.btn-gallery{
+    background:#4CAF50;
+}
+
+.btn-detect{
+    background:#0b8a18;
+    border:none;
+}
+
+.btn:hover{
+    opacity:.9;
+}
+
+input[type=file]{
+    display:none;
+}
+
+.or-text{
+    margin:20px;
+    font-weight:bold;
+    color:#777;
+}
+
+.preview-section{
+    text-align:center;
+}
+
+.preview-box{
+    width:350px;
+    height:250px;
+    margin:auto;
+    border:2px dashed #bbb;
+    border-radius:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    background:#fafafa;
+}
+
+.preview-box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.placeholder-text{
+    color:#888;
+}
+
+.detect-action{
+    text-align:center;
+}
+
+button:disabled{
+    background:#999;
+    cursor:not-allowed;
+}
+
+.loading-container{
+    text-align:center;
+    margin-top:20px;
+}
+
+.spinner{
+    width:50px;
+    height:50px;
+    border:5px solid #ddd;
+    border-top:5px solid green;
+    border-radius:50%;
+    animation:spin 1s linear infinite;
+    margin:auto;
+}
+
+@keyframes spin{
+    100%{
+        transform:rotate(360deg);
+    }
+}

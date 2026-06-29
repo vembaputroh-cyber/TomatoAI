@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TomatoAI - Deteksi Penyakit Daun Tomat</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <header class="app-header">
+            <div class="logo">🍅</div>
+            <h1>TomatoAI</h1>
+            <p>Deteksi Penyakit Daun Tomat<br>Menggunakan Artificial Intelligence</p>
+        </header>
+
+        <hr class="divider">
+
+        <main class="app-main">
+            <form action="/" method="POST" enctype="multipart/form-data" id="main-form">
+                <div class="action-buttons">
+                    <label for="camera-input" class="btn btn-camera">
+                        <span class="icon">📷</span> Ambil Foto
+                    </label>
+                    <input type="file" id="camera-input" name="file" accept="image/*" capture="environment">
+
+                    <div class="or-text">ATAU</div>
+
+                    <label for="gallery-input" class="btn btn-gallery">
+                        <span class="icon">📁</span> Upload Gambar
+                    </label>
+                    <input type="file" id="gallery-input" name="file" accept="image/*">
+                </div>
+
+                <hr class="divider">
+
+                <section class="preview-section">
+                    <h3>Preview Gambar</h3>
+                    <div class="preview-box" id="preview-box">
+                        <span class="placeholder-text">Belum ada gambar yang dipilih</span>
+                        <img id="image-preview" src="#" alt="Preview" style="display: none;">
+                    </div>
+                </section>
+
+                <hr class="divider">
+
+                <div class="detect-action">
+                    <button type="submit" id="btn-detect" class="btn btn-detect" disabled>
+                        <span class="icon">🤖</span> Deteksi AI
+                    </button>
+                </div>
+            </form>
+
+            <div id="loading" class="loading-container" style="display: none;">
+                <div class="spinner"></div>
+                <p>AI sedang menganalisis daun...</p>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const cameraInput = document.getElementById('camera-input');
+        const galleryInput = document.getElementById('gallery-input');
+        const imagePreview = document.getElementById('image-preview');
+        const placeholderText = document.querySelector('.placeholder-text');
+        const btnDetect = document.getElementById('btn-detect');
+        const mainForm = document.getElementById('main-form');
+        const loading = document.getElementById('loading');
+
+        function handleFileSelect(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    imagePreview.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                    placeholderText.style.display = 'none';
+                    btnDetect.disabled = false;
+                }
+                reader.readAsDataURL(file);
+            }
+        }
+
+        cameraInput.addEventListener('change', handleFileSelect);
+        galleryInput.addEventListener('change', handleFileSelect);
+
+        // Munculkan animasi loading saat form dikirim ke server
+        mainForm.addEventListener('submit', function() {
+            loading.style.display = 'block';
+            btnDetect.disabled = true;
+        });
+    </script>
+</body>
+</html>
