@@ -18,12 +18,19 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 # --- LANGKAH 1: Load Model AI ---
 MODEL_PATH = "model_tomat.h5"
-if os.path.exists(MODEL_PATH):
-    model = tf.keras.models.load_model(MODEL_PATH, compile=False)
-    print("======== MODEL AI BERHASIL DI-LOAD ========")
-else:
-    model = None
-    print(f"⚠️ PERINGATAN: File {MODEL_PATH} tidak ditemukan!")
+
+FILE_ID = "1dr6vAl07HfC-0kJ6r2o3-sBPcwShoH8S"
+
+if not os.path.exists(MODEL_PATH):
+    print("Mengunduh model AI...")
+    gdown.download(
+        f"https://drive.google.com/uc?id={FILE_ID}",
+        MODEL_PATH,
+        quiet=False
+    )
+
+model = tf.keras.models.load_model(MODEL_PATH, compile=False)
+print("Model AI berhasil dimuat.")
 
 # --- LANGKAH 2: Baca Excel ---
 EXCEL_PATH = "dataset_obat_penyakit_tomat.xlsx"
@@ -141,5 +148,8 @@ def index():
             
     return render_template("index.html")
 
-if __name__ == '__main__':
-    app.run(host='0.0.0.0', port=5000, debug=True)
+import os
+
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 10000))
+    app.run(host="0.0.0.0", port=port)
